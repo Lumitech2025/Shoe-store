@@ -1,0 +1,732 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --font-main: 'Inter', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', sans-serif; /* Great for big titles */
+}
+
+body {
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased; /* Makes fonts look smoother on Mac/Chrome */
+}
+
+/* Sidebar Container */
+.bazar-sidebar {
+  width: 280px;
+  height: 140vh;
+  position: sticky;
+  top: 0;
+  background-color: #ffffff;
+  border-right: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  font-family: 'Inter', sans-serif;
+}
+
+h1{
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827; 
+}
+/* Logo Area */
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.brand-logo-box {
+  width: 35px;
+  height: 35px;
+  background: #f3f4f6;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 5px;
+  margin-top: 5px;
+  text-align: center;
+}
+
+/* Section Labels */
+.sidebar-label {
+  font-size: 12px;
+  font-weight: 900;
+  color: #0f0f0f;
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+  margin: 32px 0 16px 12px;
+}
+
+/* Menu Items */
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 10px; /* Rounded button look */
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.menu-item span {
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+
+/* Hover Effect: Enclosed Button Appearance */
+.menu-item:hover {
+  background-color: #568cf8; /* Soft grey enclosure */
+  color: #111827;
+}
+
+.menu-item.active {
+  background-color: #2563eb; /* Bazar Blue */
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+/* Message Section */
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  margin-bottom: 8px;
+}
+
+.contact-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.contact-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.msg-count {
+  font-size: 10px;
+  background: #f3f4f6;
+  color: #6b7280;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.view-all-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  background: #f9fafb;
+  border: 1px solid #f3f4f6;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.view-all-btn :hover {
+  background: #7e08ec;
+  color: #3a3247;
+}
+
+/* Logout Button at the Bottom */
+.logout-section {
+  padding-top: 16px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  width: 100%;
+  border-radius: 10px;
+  border: none;
+  background: #dc7ff1;
+  color: #0f0f0f; /* Red for Logout */
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  background: #39073d;
+  color: #dc7ff1;
+}
+
+
+
+/* Main Viewport Container */
+.main-content {
+  flex: 1;
+  background-color: #f8f9fa; /* Subtle light background */
+  padding: 24px 40px;
+  overflow-y: auto;
+}
+
+/* Header Principles: Alignment & Proximity */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px; /* Force a consistent height */
+  margin-bottom: 40px;
+}
+
+/* Search Bar: Contrast & Balance */
+.search-container {
+  position: relative;
+  width: 800px;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 14px 20px 14px 48px;
+  border-radius: 50px; /* High repetition of curves in Bazar design */
+  border: 1px solid transparent;
+  background: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+  font-size: 14px;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.search-container input:focus {
+  border: 1px solid #2563eb;
+}
+
+.search-icon-inside {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+}
+
+/* Right Section: Proximity (Icons + Balance + Profile) */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.notification-bell {
+  background: white;
+  padding: 10px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.bell-dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  background: #ef4444;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+/* Balance Widget */
+.balance-widget {
+  text-align: right;
+}
+
+.balance-amount {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.balance-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+/* Profile Section: Alignment */
+/* Ensure the profile name is centered vertically with the avatar */
+.profile-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+
+.profile-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  object-fit: cover;
+  margin-left: 15px;
+}
+
+.profile-name {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1; 
+}
+
+.chevron-down {
+  color: #9ca3af;
+}
+
+/* Tier 2: Title & Date Bar */
+.dashboard-subheader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.title-group h1 {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em; /* Tighter letters look more modern */
+  color: #111827;
+}
+
+.title-group p {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+/* Date Pill - Repetition of the pill shape */
+.date-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f3f4f6; /* Very light grey */
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: none;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.date-pill:hover {
+  background: #e5e7eb;
+}
+
+.date-icon {
+  color: #6b7280;
+}
+
+
+
+/* Tier 3: Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.stat-card {
+  background: white;
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.card-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.card-trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #10b981; /* Default Green */
+}
+
+.card-value {
+  font-family: var(--font-main);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 8px 0;
+}
+
+
+
+/* Sparkline Placeholder Area */
+.sparkline-box {
+  height: 50px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+/* Colors for specific card themes */
+.trend-up { color: #10b981; }
+.trend-icon { font-size: 14px; }
+
+/* Tier 4: Main Analytical Row */
+.analytical-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr; /* The chart is wider than the shoe card */
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.chart-card, .product-showcase-card {
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+/* Product Showcase Specifics */
+.product-showcase-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.showcase-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.shoe-circle-bg {
+  width: 220px;
+  height: 220px;
+  background: #00c2ff; /* The bright blue circle from image */
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.shoe-image-main {
+  width: 260px; /* Slightly larger than circle to "pop" out */
+  transform: rotate(-15deg);
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.2));
+  position: absolute;
+}
+
+.shoe-info h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.shoe-info p {
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* Tier 4: Main Analytical Row */
+.analytical-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr; /* The chart is wider than the shoe card */
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.chart-card, .product-showcase-card {
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+/* Product Showcase Specifics */
+.product-showcase-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.showcase-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.shoe-circle-bg {
+  width: 220px;
+  height: 220px;
+  background: #00c2ff; /* The bright blue circle from image */
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.shoe-image-main {
+  width: 260px; /* Slightly larger than circle to "pop" out */
+  transform: rotate(-15deg);
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.2));
+  position: absolute;
+}
+
+.shoe-info h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.shoe-info p {
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* Tier 5: Final Row Layout */
+.final-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* Table gets more room */
+  gap: 24px;
+  margin-top: 24px;
+  margin-bottom: 40px;
+}
+
+.table-card, .traffic-card {
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+/* Table Styling: Repetition & Alignment */
+.bazar-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.bazar-table th {
+  text-align: left;
+  font-size: 12px;
+  color: #9ca3af;
+  padding: 12px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.bazar-table td {
+  padding: 16px 12px;
+  font-size: 14px;
+  color: #111827;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.table-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  object-fit: cover;
+}
+
+/* Traffic Source Styling: Contrast & Proximity */
+.traffic-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.source-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.source-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+
+
+
+
+/* Orders Page Specifics */
+.orders-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.order-stat-card {
+  background: white;
+  padding: 24px;
+  border-radius: 20px;
+  border-bottom: 4px solid #f3f4f6; /* Default border */
+  text-align: center;
+}
+
+/* Progress Bar Principle: Alignment & Repetition */
+.progress-container {
+  width: 100%;
+  height: 6px;
+  background: #f3f4f6;
+  border-radius: 10px;
+  margin: 15px 0 8px 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+}
+
+.target-text {
+  font-size: 11px;
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+/* Status Badges: Contrast */
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+}
+
+.status-in-transit { background: #eff6ff; color: #2563eb; }
+.status-delivered { background: #ecfdf5; color: #10b981; }
+.status-pending { background: #fffbeb; color: #f59e0b; }
+.status-canceled { background: #fef2f2; color: #ef4444; }
+
+
+/* Orders Stats Grid - 3 Columns as per your JS */
+.orders-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.order-stat-card {
+  background: white;
+  padding: 24px;
+  border-radius: 20px;
+  border-bottom: 4px solid #f3f4f6; /* Base border color */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  text-align: left;
+}
+
+/* Status Badges - Using the dynamic classes from your map */
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  width: fit-content;
+}
+
+.status-in-transit { background: #eff6ff; color: #2563eb; }
+.status-delivered { background: #ecfdf5; color: #10b981; }
+.status-pending { background: #fffbeb; color: #f59e0b; }
+.status-canceled { background: #fef2f2; color: #ef4444; }
+
+/* Progress Bar Styling */
+.progress-container {
+  width: 100%;
+  height: 8px;
+  background: #f3f4f6;
+  border-radius: 10px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.5s ease-in-out;
+}
