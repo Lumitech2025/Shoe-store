@@ -47,7 +47,7 @@ html, body {
   justify-content: space-between;
   align-items: center;
   padding: 0 5%;
-  background: #ecdede; /* Clean white for better contrast */
+  background: #ecdede;
   height: 80px;
 }
 
@@ -93,8 +93,8 @@ html, body {
 }
 
 .bottom-nav {
-  background: #ecdede;/* Changed from pink to white for elegance */
-  padding: 12px 0;
+  background: #ecdede;
+  padding: 15px 0;
   border-top: 1px solid #f5f5f5;
   border-bottom: 1px solid #eee;
 }
@@ -116,7 +116,8 @@ html, body {
 }
 
 .bottom-nav li:hover {
-  color: #00B67A;
+  color: #141831; /* Removed Green, kept dark */
+  opacity: 0.7;
 }
 
 /* --- 3. HERO SECTION --- */
@@ -124,7 +125,7 @@ html, body {
   position: relative;
   width: 100%;
   height: 85vh;
-  margin-top: 170px; /* Aligns content below the 3-tier nav */
+  margin-top: 170px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -157,33 +158,17 @@ html, body {
   color: white;
 }
 
-.hero-tag {
-  color: #00B67A;
-  font-weight: 800;
-  letter-spacing: 3px;
-  font-size: 0.8rem;
-}
-
 .hero-text h1 {
   font-size: 4.5rem;
   font-weight: 900;
   margin: 15px 0;
   line-height: 1;
-  color: rgb(198, 231, 133)
+  color: rgb(198, 231, 133);
 }
 
-/* --- HERO ACTION BUTTONS --- */
-
-.hero-actions {
-  display: flex;
-  gap: 15px; /* Proximity: Keeping choices together */
-  margin-top: 30px;
-}
-
-/* PRIMARY BUTTON (The "Shop Now" look) */
 .btn-black {
-  background: #ffffff; /* Solid White */
-  color: #111111;      /* High Contrast Black */
+  background: #ffffff;
+  color: #111111;
   border: none;
   padding: 16px 35px;
   font-size: 0.85rem;
@@ -195,41 +180,9 @@ html, body {
 }
 
 .btn-black:hover {
-  background: #00B67A; /* M-Pesa Green Feedback */
+  background: #141831;
   color: #ffffff;
-  transform: translateY(-2px); /* Interactive lift */
-}
-
-/* SECONDARY BUTTON (The "View Collections" look) */
-.btn-outline {
-  background: rgba(255, 255, 255, 0.1); /* Semi-transparent Ghost Style */
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  padding: 16px 35px;
-  font-size: 0.85rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  cursor: pointer;
-  backdrop-filter: blur(5px); /* Premium frosted glass effect */
-  transition: all 0.3s ease;
-}
-
-.btn-outline:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: #ffffff;
-}
-
-.hero-main-image {
-  flex: 1;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.hero-main-image img {
-  width: 90%;
-  filter: drop-shadow(0 20px 50px rgba(0,0,0,0.5));
-  animation: floatShoe 1.5s ease-out;
+  transform: translateY(-2px);
 }
 
 /* --- 4. MKURUGENZI CATEGORIES --- */
@@ -237,167 +190,121 @@ html, body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 30px;
-  padding: 80px 8%;
+  padding: 80px 10%; /* Increased margin to match luxury look */
   background-color: #ffffff;
-}
-
-.mkurugenzi-card {
-  text-decoration: none;
-  color: inherit;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  width: 100%;
 }
 
 .mkurugenzi-image-wrapper {
   width: 100%;
-  height: 480px;
   overflow: hidden;
-  border-radius: 4px;
-  margin-bottom: 25px;
-  background-color: #FFF5F6; /* Lightest Pink Base */
+  height: 400px;
+  background-color: #f3f3f3;
 }
 
-.mkurugenzi-image-wrapper img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-
-.mkurugenzi-card:hover .mkurugenzi-image-wrapper img {
-  transform: scale(1.05);
-}
-
-.mkurugenzi-info h2 {
-  font-size: 1.5rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  margin-bottom: 5px;
-}
-
-.mkurugenzi-info p {
-  font-size: 0.8rem;
-  color: #666;
-  letter-spacing: 1px;
-}
-
-/* --- 5. PRODUCT GRID & COLLECTIONS --- */
+/* --- 5. PRODUCT GRID & COLLECTIONS (Refined) --- */
 .home-wrapper {
-  padding: 40px 0;
   background: #ffffff;
+  width: 100%;
 }
 
 .collection-row {
-  margin-bottom: 80px;
-  padding: 0 8%;
+  margin: 30px auto 30px auto; 
+  padding: 15px;       
+  width: 100%;               
+  max-width: 1400px;         
+  box-sizing: border-box;
+  background-color: #666;
 }
 
-.collection-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 30px;
-  border-bottom: 1px solid #eee;
-  padding-bottom: 10px;
-}
 
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+  gap: 40px; 
+  width: 100%;
+}
+
+/* FORCE DARK TEXT - Removed all green colors */
+.mkurugenzi-info h2, 
+.collection-header h2, 
+.product-info h2,
+.product-info h3 {
+  color: #111111 !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.5px;
 }
 
 .product-card {
-  position: relative;
-  background: #ffffff;
-  transition: all 0.3s ease;
+  background: white;
+  border-radius: 0px !important; /* Premium stores use sharp edges */
+  padding: 0 !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+  transition: box-shadow 0.3s ease;
 }
 
-/* Image background using the Lightest Pink */
 .product-card img {
   width: 100%;
   aspect-ratio: 1/1;
-  object-fit: contain;
-  background-color: #FFF5F6; 
-  padding: 20px;
-  border-radius: 4px;
+  background-color: #f9f9f9 !important;
+  padding: 0; 
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border-radius: 0 !important;
+  
+
 }
 
-.wishlist-icon {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  z-index: 5;
-  color: #141831;
-}
-
-.product-info {
-  padding: 15px 0;
+.product-card:hover {
+  box-shadow: 0 30px 60px rgba(0,0,0,0.08);
 }
 
 .product-info h3 {
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-size: 0.9rem !important;
+  font-weight: 800 !important;
+  color: #111 !important;
   margin-bottom: 5px;
 }
 
+.product-info {
+  padding: 20px 0;
+  text-align: left; 
+}
+
 .price {
-  font-weight: 800;
-  font-size: 1.1rem;
+  background: transparent !important;
+  color: #111 !important;
+  font-weight: 900 !important;
+  font-size: 1.1rem !important;
+  padding: 0 !important;
 }
 
 .add-to-cart {
-  /* Resetting default browser styles */
-  appearance: button;
-  -webkit-appearance: button;
-  border: none;
-  outline: none;
-  
-  /* Layout & Sizing */
   width: 100%;
-  padding: 14px;
+  padding: 16px;
   margin-top: 15px;
-  
-  /* Brand Colors & Type */
-  background: #141831; /* Your Deep Navy */
+  background: #141831; 
   color: #ffffff;
-  font-family: 'Inter', sans-serif;
-  font-weight: 700;
-  font-size: 0.75rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
-  
-  /* The "Mkurugenzi" Polish */
-  border-radius: 2px; /* Very slight rounding for a modern look */
+  letter-spacing: 2px;
+  border-radius: 0px; /* Sharp edges look more high-end */
   cursor: pointer;
-  
-  /* Smooth Hover Logic */
-  opacity: 1; 
-  transform: translateY(0);
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-/* Ensure the button shows up when you hover over the WHOLE card */
-.product-card:hover .add-to-cart {
-  opacity: 1;
-  transform: translateY(0);
+  transition: all 0.3s ease;
 }
 
-/* Add a hover effect to the button itself */
 .add-to-cart:hover {
-  background: #00B67A; /* M-Pesa Green or a slightly lighter Navy */
-  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  background: #000000;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
 }
 
-/* --- 6. FOOTER --- */
+/* --- 6. FOOTER REFINEMENT --- */
 .main-footer {
-  background-color: #141831; /* Your brand Navy */
+  background-color: #141831;
   color: #ffffff;
-  padding: 80px 8% 40px;
-  width: 100%;
-  margin-top: 60px;
+  padding: 100px 10% 40px; /* Matched luxury margins */
 }
+
 
 .footer-container {
   display: flex;
@@ -406,6 +313,7 @@ html, body {
   gap: 40px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   padding-bottom: 50px;
+  margin-top: 20px;
 }
 
 .footer-section {
@@ -1016,3 +924,142 @@ html, body {
 }
 
 .table-actions button.delete { color: #ff4d4d; }
+
+
+/* --- SHOP PAGE SPECIFIC --- */
+
+/* Sidebar Typography */
+/* Make category links stand out */
+/* --- SHOP TYPOGRAPHY OVERHAUL --- */
+
+/* Sidebar Category Links */
+aside li {
+  font-size: 1.25rem !important; /* Large, readable font */
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+  color: #4b5563; /* Medium Dark Gray */
+}
+
+aside li:hover, 
+aside li.font-black {
+  color: #000000 !important;
+  font-weight: 900 !important;
+  transform: translateX(5px);
+}
+
+/* Toolbar Buttons and labels */
+.sticky button {
+  font-size: 1.1rem;
+}
+
+/* Results counter visibility */
+.tracking-widest {
+  letter-spacing: 0.15em !important;
+  font-size: 0.85rem !important;
+}
+
+/* Sidebar Header */
+aside h3 {
+  font-size: 1.5rem !important;
+  letter-spacing: 2px !important;
+  padding-bottom: 15px !important;
+}
+
+/* Sorting Dropdown */
+select {
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000000%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 0.6em auto;
+}
+
+/* Product Card - Visibility Refinement */
+.product-info h3 {
+  font-size: 1.2rem !important; /* Larger titles */
+  margin-bottom: 8px;
+}
+
+.price {
+  font-size: 1.4rem !important; /* Much larger pricing */
+  color: #000;
+  font-weight: 900;
+}
+
+/* --- SHOP PAGE REFINEMENTS --- */
+
+aside .sticky {
+  top: 300px !important; 
+  align-self: flex-start;
+}
+
+.bg-gray-50 {
+  margin-top: -20px; /* Fine-tune the overlap if necessary */
+}
+
+
+
+/* Ensure the main Shop title is massive */
+h1.text-5xl {
+  line-height: 0.9;
+  color: #111111;
+}
+
+/* Smooth transition for the sidebar highlight */
+aside li:hover {
+  color: #000;
+  border-left: 3px solid #141831;
+  padding-left: 10px;
+}
+
+/* --- SHOP HEADER REFINEMENT --- */
+
+.shop-header-banner {
+  /* Using a slightly darker, visible neutral grey like Backyard Shoez */
+  background-color: #f1f1f1; 
+  width: 100%;
+}
+
+/* Breadcrumb visibility boost */
+.shop-header-banner span {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Ensure the title doesn't feel cramped */
+h1.text-6xl {
+  letter-spacing: -0.04em;
+}
+
+/* Fix sidebar positioning to match new header height */
+aside .sticky {
+  top: 220px !important;
+}
+
+/* Add a hover effect to breadcrumbs */
+.shop-header-banner .flex span:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* --- SHOP TOOLBAR REFINEMENT --- */
+
+/* Ensures the toolbar stays below the nav but above content */
+.sticky.top-\[170px\] {
+  box-shadow: 0 10px 30px -15px rgba(0,0,0,0.05);
+}
+
+/* Fix for Tailwind dynamic column rendering */
+.lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.flex button {
+  transition: all 0.2s ease;
+}
+
+.flex button:hover {
+  transform: translateY(-1px);
+}
+

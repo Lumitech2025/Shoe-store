@@ -1,5 +1,6 @@
 // src/components/Nav.jsx
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const Nav = () => {
   return (
@@ -27,11 +28,10 @@ const Nav = () => {
       {/* TIER 3: Navigation Links (Balance) */}
       <nav className="bottom-nav">
         <ul>
-          <li>NEW ARRIVALS</li>
-          <li>MEN</li>
-          <li>WOMEN</li>
-          <li>KIDS</li>
-          <li>SALE</li>
+          <li><Link to="/shop?filter=new" style={{ color: 'inherit', textDecoration: 'none' }}>NEW ARRIVALS</Link></li>
+          <li><Link to="/shop?filter=men" style={{ color: 'inherit', textDecoration: 'none' }}>MEN</Link></li>
+          <li><Link to="/shop?filter=women" style={{ color: 'inherit', textDecoration: 'none' }}>WOMEN</Link></li>
+          <li><Link to="/shop" style={{ color: 'inherit', textDecoration: 'none' }}>SHOP</Link></li>
         </ul>
       </nav>
     </header>

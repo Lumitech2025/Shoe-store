@@ -37,10 +37,14 @@ const Hero = () => {
         <div className="hero-text">
           <span className="hero-tag">{slides[index].subtitle}</span>
           <h1>{slides[index].name}</h1>
-          <p>Premium quality sneakers curated for the Kenyan lifestyle. Nationwide delivery within 24 hours.</p>
+          <p>Premium quality sneakers curated for the Kenyan lifestyle.</p>
           <div className="hero-actions">
-            <button className="btn-black">SHOP NOW</button>
-            <button className="btn-outline">VIEW COLLECTIONS</button>
+            <button onClick={() => window.location.href='/shop'} className="btn-black">
+              SHOP NOW
+            </button>
+            <button onClick={() => window.location.href='/shop'} className="btn-outline">
+              VIEW COLLECTIONS
+            </button>
           </div>
         </div>
 

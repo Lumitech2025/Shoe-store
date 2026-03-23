@@ -1,0 +1,35 @@
+/* --- SHOP HEADER & BREADCRUMBS --- */
+.shop-header-banner {
+  background-color: #f1f1f1; 
+  width: 100%;
+}
+
+h1.text-6xl {
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+/* --- SIDEBAR --- */
+aside li {
+  font-size: 1.25rem !important;
+  font-weight: 700;
+  color: #4b5563;
+  transition: transform 0.3s ease;
+}
+
+aside li:hover {
+  color: #000 !important;
+  transform: translateX(5px);
+  border-left: 3px solid #141831;
+  padding-left: 10px;
+}
+
+/* --- TOOLBAR --- */
+.sticky.top-\[170px\] {
+  box-shadow: 0 10px 30px -15px rgba(0,0,0,0.05);
+}
+
+/* Dynamic Grid Cols Fix */
+.lg\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.lg\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.lg\:grid-cols-4 { grid-template-columns: repeat(4, 1fr); }

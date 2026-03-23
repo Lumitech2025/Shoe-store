@@ -1,22 +1,42 @@
 import React from 'react';
+import { ShoppingCart, Heart } from 'lucide-react';
 
 const ProductCard = ({ product }) => {
   return (
-    <div className="product-card">
-      <div className="product-image-container">
-        {/* Wishlist Icon as a clean SVG */}
-        <div className="wishlist-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.78-8.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
+    <div className="group relative flex flex-col bg-white product-card">
+      {/* Image Container: Clean & Sharp */}
+      <div className="relative aspect-square overflow-hidden bg-[#f9f9f9]">
+        <img
+          src={product.image}
+          alt={product.name}
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        
+        {/* Wishlist Icon */}
+        <button className="absolute top-4 right-4 p-2 bg-white/80 rounded-full opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white">
+          <Heart size={18} className="text-gray-900" />
+        </button>
+
+        {/* Quick Add Overlay */}
+        <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+           <button className="w-full bg-black text-white py-3 text-xs font-bold uppercase tracking-widest hover:bg-gray-800">
+             Add to Cart
+           </button>
         </div>
-        <img src={product.image} alt={product.name} />
       </div>
-      
-      <div className="product-details">
-        <h3>{product.name}</h3>
-        <p className="product-price">KSh {product.price}</p>
-        <button className="add-to-cart">Add to Cart</button>
+
+      {/* Product Info: Balanced Typography */}
+      <div className="flex flex-col py-6">
+        <h3 className="text-[10px] text-gray-400 uppercase tracking-[0.3em] font-bold mb-2">
+          {product.category}
+        </h3>
+        <h2 className="text-lg font-black text-gray-900 uppercase tracking-tighter mb-2 leading-tight">
+          {product.name}
+        </h2>
+        
+        <p className="text-xl font-black text-gray-900 price">
+          KSh {product.price?.toLocaleString()}
+        </p>
       </div>
     </div>
   );
